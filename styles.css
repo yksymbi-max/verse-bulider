@@ -1,0 +1,52 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #1c1f2c 0%, #0b0d14 45%, #05060e 100%);
+  color: #eef2ff;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.app-shell {
+  width: min(100%, 1020px);
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(10, 12, 20, 0.9), rgba(11, 15, 30, 0.95));
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 25px 90px rgba(0,0,0,0.55);
+  padding: 1.1rem;
+  backdrop-filter: blur(7px);
+}
+.hero { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 12px; }
+.eyebrow { color: #e6c17f; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.7rem; margin: 0; font-weight: 700; }
+h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.2rem); color: #fff7ea; }
+.subtitle { margin: 0.35rem 0 0; color: #d8d8e5; max-width: 60ch; }
+.status-pill { background: rgba(237,213,134,0.14); border: 1px solid rgba(255,255,255,0.12); color: #f5de9a; font-weight: 600; border-radius: 999px; padding: 0.4rem 0.8rem; font-size: 0.8rem; align-self: start; }
+.content { display: grid; gap: 0.95rem; grid-template-columns: 1fr; }
+.verse-panel { background: rgba(15,18,30,0.7); border: 1px solid rgba(255,255,255,0.05); border-radius: 18px; padding: 1rem; animation: fadeIn 0.5s ease both; }
+.verse-card { border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 0.9rem; background: rgba(20,24,42,0.7); margin-bottom: 0.85rem; }
+.verse-meta { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.6rem; }
+.tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #f5d896; margin-right: 0.3rem; font-weight: 600; }
+#surahName, #ayahNumber { font-size: 0.92rem; font-weight: 700; color: white; }
+.verse-text { font-size: 1rem; line-height: 1.55; margin: 0.1rem 0; color: #f0f0ff; }
+.help { font-size: 0.8rem; color: #cfd3ed; }
+.drop-zone { min-height: 70px; border: 2px dashed rgba(255,255,255,0.2); border-radius: 13px; display: flex; align-items: center; justify-content: center; margin: 0.4rem 0 0.8rem; background: rgba(255,255,255,0.012); }
+.drop-zone.dragover { border-color: #f4d68d; background: rgba(249,208,103,0.08); }
+.drop-hint { color: #f2f4ff; margin: 0; letter-spacing: 0.02em; opacity: 0.9; }
+.tile-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.8rem; }
+.tile { padding: 0.5rem 0.75rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.13); background: linear-gradient(180deg, #f1d498 0%, #f4bf51 100%); color: #2e1a05; font-weight: 700; cursor: grab; user-select: none; box-shadow: 0 6px 15px rgba(0,0,0,0.2); transition: transform .15s ease, box-shadow .15s ease; }
+.tile:active { transform: scale(0.96); }
+.actions { display: flex; gap: 0.55rem; margin-top: 0.2rem; }
+.btn { border: none; border-radius: 10px; padding: 0.45rem 0.9rem; font-weight: 700; font-size: 0.88rem; cursor: pointer; background: #f4c760; color: #1a1032; transition: transform .15s ease, box-shadow .2s ease; }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(244,199,96,0.25); }
+.btn-secondary { background: #1b2342; color: #f8f5ec; border: 1px solid rgba(255,255,255,0.14); }
+.result-panel { margin-top: 12px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); background: rgba(15,20,35,0.74); padding: 1rem; display: none; animation: popIn 0.45s ease both; }
+.congrats { color: #f3d37f; font-weight: 700; letter-spacing: 0.01em; margin-bottom: 0.8rem; }
+.calligraphy { min-height: 90px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); padding: 0.7rem; background: linear-gradient(140deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015)); color: #fff8e5; font-size: clamp(1.2rem, 6vw, 2rem); font-weight: 700; text-align: center; letter-spacing: 0.01em; margin-bottom: 0.7rem; animation: fadeInUp 0.4s ease both; }
+.translation { color: #e6e8ff; font-size: 0.94rem; line-height: 1.5; margin-top: 0.4rem; }
+@keyframes fadeIn { from {opacity:0; transform: translateY(8px);} to {opacity:1; transform: translateY(0);} }
+@keyframes popIn { from { opacity: 0; transform: scale(0.98);} to { opacity: 1; transform: scale(1);} }
+@keyframes fadeInUp { from { opacity:0; transform: translateY(9px);} to { opacity:1; transform: translateY(0);} }
+@media (max-width: 720px) { .app-shell { padding: 0.75rem; } .hero { flex-direction: column; align-items: flex-start; } .verse-meta { flex-wrap: wrap; } }

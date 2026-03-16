@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verse Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Verse Builder</p>
+        <h1>Rebuild the Quranic Verse</h1>
+        <p class="subtitle">Drag and drop the scrambled words in order. When correct, the verse blooms into Arabic calligraphy art.</p>
+      </div>
+      <div class="status-pill" id="verse-count">Verse 1 of 10</div>
+    </header>
+
+    <main class="content">
+      <section class="verse-panel">
+        <div class="verse-card">
+          <div class="verse-meta">
+            <div>
+              <span class="tag">Surah</span>
+              <span id="surahName">Al-Fatihah</span>
+            </div>
+            <div>
+              <span class="tag">Ayah</span>
+              <span id="ayahNumber">1</span>
+            </div>
+          </div>
+          <div class="verse-text" id="verseText">Loading verse...</div>
+          <div class="help">Drag each gold tile to the order container below.</div>
+        </div>
+
+        <div class="drop-zone" id="dropZone" aria-label="Drop tiles here">
+          <p class="drop-hint">Drop words here in order</p>
+        </div>
+
+        <div class="tile-grid" id="tileGrid" aria-label="Scrambled words"></div>
+
+        <div class="actions">
+          <button id="checkBtn" class="btn">Check Answer</button>
+          <button id="nextBtn" class="btn btn-secondary">Next Verse</button>
+        </div>
+      </section>
+
+      <section class="result-panel" id="resultPanel">
+        <div class="congrats">✅ Correct! Here is the calligraphy.</div>
+        <div class="calligraphy" id="calligraphyArt"></div>
+        <div class="translation" id="translationText"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
